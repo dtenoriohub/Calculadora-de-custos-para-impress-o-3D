@@ -1,10 +1,10 @@
-# Calculadora de Impressão 3D (Creality)
+# Calculadora de Impressão 3D (Creality, Anycubic e Bambu Lab)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-Calculadora **gratuita**, em **tema escuro**, para descobrir quanto custa uma impressão 3D e quanto cobrar por ela. Feita para quem usa impressoras **Creality FDM**: escolha o modelo, informe os dados da peça e veja o preço sugerido em tempo real.
+Calculadora **gratuita**, em **tema escuro**, para descobrir quanto custa uma impressão 3D e quanto cobrar por ela. Feita para quem usa impressoras **FDM** da **Creality, Anycubic e Bambu Lab**: escolha o modelo, informe os dados da peça e veja o preço sugerido em tempo real.
 
 Funciona 100% no navegador — sem cadastro, servidor, internet ou dependências.
 
@@ -28,7 +28,7 @@ Funciona 100% no navegador — sem cadastro, servidor, internet ou dependências
 
 ## ✨ Funcionalidades
 
-- **25 modelos Creality** (Ender-3, Ender-3 V2/SE/KE, Ender-3 V3/V3 SE/V3 KE/V3 Plus, Ender-5, Ender-6, Ender-7, K1, K1 Max, CR-10, CR-200B etc.) com **consumo médio preenchido automaticamente** ao selecionar o modelo.
+- **53 modelos FDM** agrupados por marca no seletor: **Creality** (Ender-3, Ender-3 V3 KE, K1, K1 Max, CR-10, CR-200B etc.), **Anycubic Kobra** (Kobra, Kobra Go/Neo/Plus/Max, Kobra 2 Neo/Pro/Plus/Max, Kobra 3, Kobra X, Kobra S1) e **Bambu Lab** (A1 mini, A1, A2L, P1P, P1S, P2S, X1 Carbon, X1E, X2D, H2S, H2D, H2C). O **consumo médio é preenchido automaticamente** ao selecionar o modelo.
 - Consumo editável manualmente, caso você tenha medido o da sua máquina.
 - Cálculo de **filamento, energia, falhas, mão de obra, custos fixos, embalagem e frete**.
 - **Lucro em % ou valor fixo** e **taxas/impostos embutidos** no preço final.
@@ -44,7 +44,7 @@ Funciona 100% no navegador — sem cadastro, servidor, internet ou dependências
 
 ### 1. Escolha a impressora
 
-No campo **Modelo da impressora**, selecione o seu modelo Creality. O **consumo médio (W)** é preenchido automaticamente e aparece destacado em verde abaixo do campo.
+No campo **Modelo da impressora**, selecione o seu modelo — a lista está agrupada por marca (Creality, Anycubic, Bambu Lab e Outros). O **consumo médio (W)** é preenchido automaticamente e aparece destacado em verde abaixo do campo.
 
 Se você já mediu o consumo real da sua impressora, edite o campo **Consumo médio** — o aviso passará a indicar que o valor foi ajustado manualmente.
 
@@ -168,7 +168,7 @@ Depois acesse `http://localhost:8000`.
 
 ## ⚠️ Avisos
 
-- O consumo médio por modelo é uma **referência**. Meça o da sua impressora para maior precisão.
+- O consumo médio por modelo é uma **referência**. Meça o da sua impressora para maior precisão. Para as Bambu Lab, os valores partem das médias divulgadas pelo fabricante em impressões de PLA; para as demais, são estimativas de consumo em operação.
 - Os preços de filamento sugeridos são apenas referência — use os seus valores reais.
 - A calculadora é para impressoras **FDM (filamento)**; impressoras de resina não são contempladas.
 - O valor do kWh varia conforme distribuidora, faixa de consumo e bandeira tarifária.

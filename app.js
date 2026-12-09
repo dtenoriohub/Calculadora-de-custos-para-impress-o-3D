@@ -1,32 +1,66 @@
 /* Calculadora de custo e preço de venda para impressões 3D (FDM) */
 
 const PRINTERS = [
-  { id: "ender3",        name: "Creality Ender-3",              watts: 120, note: "FDM · 220×220×250 mm" },
-  { id: "ender3pro",     name: "Creality Ender-3 Pro",          watts: 150, note: "FDM · 220×220×250 mm" },
-  { id: "ender3v2",      name: "Creality Ender-3 V2",           watts: 180, note: "FDM · 220×220×250 mm" },
-  { id: "ender3v2neo",   name: "Creality Ender-3 V2 Neo",       watts: 200, note: "FDM · 220×220×250 mm" },
-  { id: "ender3se",      name: "Creality Ender-3 SE",           watts: 200, note: "FDM · 220×220×250 mm" },
-  { id: "ender3ke",      name: "Creality Ender-3 KE",           watts: 230, note: "FDM · alta velocidade" },
-  { id: "ender3v3",      name: "Creality Ender-3 V3",           watts: 250, note: "FDM · CoreXZ" },
-  { id: "ender3v3se",    name: "Creality Ender-3 V3 SE",        watts: 250, note: "FDM · 220×220×250 mm" },
-  { id: "ender3v3ke",    name: "Creality Ender-3 V3 KE",        watts: 280, note: "FDM · alta velocidade" },
-  { id: "ender3v3plus",  name: "Creality Ender-3 V3 Plus",      watts: 350, note: "FDM · 300×300×330 mm" },
-  { id: "ender3max",     name: "Creality Ender-3 Max",          watts: 350, note: "FDM · 300×300×340 mm" },
-  { id: "ender5",        name: "Creality Ender-5",              watts: 200, note: "FDM · 220×220×300 mm" },
-  { id: "ender5plus",    name: "Creality Ender-5 Plus",         watts: 300, note: "FDM · 350×350×400 mm" },
-  { id: "ender6",        name: "Creality Ender-6",              watts: 300, note: "FDM · 250×250×400 mm" },
-  { id: "ender7",        name: "Creality Ender-7",              watts: 350, note: "FDM · alta velocidade" },
-  { id: "enders1",       name: "Creality Ender-S1 / Ender-8",   watts: 350, note: "FDM · alta velocidade" },
-  { id: "k1",            name: "Creality K1",                   watts: 350, note: "FDM · CoreXY · alta velocidade" },
-  { id: "k1max",         name: "Creality K1 Max",               watts: 450, note: "FDM · CoreXY · 300×300×300 mm" },
-  { id: "cr10",          name: "Creality CR-10",                watts: 250, note: "FDM · 300×300×400 mm" },
-  { id: "cr10v3",        name: "Creality CR-10 V3",             watts: 300, note: "FDM · 300×300×400 mm" },
-  { id: "cr10smartpro",  name: "Creality CR-10 Smart Pro",      watts: 350, note: "FDM · 300×300×400 mm" },
-  { id: "cr6se",         name: "Creality CR-6 SE",              watts: 250, note: "FDM · 235×235×250 mm" },
-  { id: "cr10sprov2",    name: "Creality CR-10S Pro V2",        watts: 350, note: "FDM · 300×300×400 mm" },
-  { id: "cr200b",        name: "Creality CR-200B",              watts: 500, note: "FDM · 200×200×300 mm · dupla extrusão" },
-  { id: "cr300b",        name: "Creality CR-300B",              watts: 600, note: "FDM · 300×300×400 mm · dupla extrusão" },
-  { id: "custom",        name: "Outra impressora (personalizado)", watts: 250, note: "Informe o consumo médio manualmente" }
+  /* Creality */
+  { id: "ender3",        brand: "Creality", name: "Creality Ender-3",              watts: 120, note: "FDM · 220×220×250 mm" },
+  { id: "ender3pro",     brand: "Creality", name: "Creality Ender-3 Pro",          watts: 150, note: "FDM · 220×220×250 mm" },
+  { id: "ender3v2",      brand: "Creality", name: "Creality Ender-3 V2",           watts: 180, note: "FDM · 220×220×250 mm" },
+  { id: "ender3v2neo",   brand: "Creality", name: "Creality Ender-3 V2 Neo",       watts: 200, note: "FDM · 220×220×250 mm" },
+  { id: "ender3se",      brand: "Creality", name: "Creality Ender-3 SE",           watts: 200, note: "FDM · 220×220×250 mm" },
+  { id: "ender3ke",      brand: "Creality", name: "Creality Ender-3 KE",           watts: 230, note: "FDM · alta velocidade" },
+  { id: "ender3v3",      brand: "Creality", name: "Creality Ender-3 V3",           watts: 250, note: "FDM · CoreXZ" },
+  { id: "ender3v3se",    brand: "Creality", name: "Creality Ender-3 V3 SE",        watts: 250, note: "FDM · 220×220×250 mm" },
+  { id: "ender3v3ke",    brand: "Creality", name: "Creality Ender-3 V3 KE",        watts: 280, note: "FDM · alta velocidade" },
+  { id: "ender3v3plus",  brand: "Creality", name: "Creality Ender-3 V3 Plus",      watts: 350, note: "FDM · 300×300×330 mm" },
+  { id: "ender3max",     brand: "Creality", name: "Creality Ender-3 Max",          watts: 350, note: "FDM · 300×300×340 mm" },
+  { id: "ender5",        brand: "Creality", name: "Creality Ender-5",              watts: 200, note: "FDM · 220×220×300 mm" },
+  { id: "ender5plus",    brand: "Creality", name: "Creality Ender-5 Plus",         watts: 300, note: "FDM · 350×350×400 mm" },
+  { id: "ender6",        brand: "Creality", name: "Creality Ender-6",              watts: 300, note: "FDM · 250×250×400 mm" },
+  { id: "ender7",        brand: "Creality", name: "Creality Ender-7",              watts: 350, note: "FDM · alta velocidade" },
+  { id: "enders1",       brand: "Creality", name: "Creality Ender-S1 / Ender-8",   watts: 350, note: "FDM · alta velocidade" },
+  { id: "k1",            brand: "Creality", name: "Creality K1",                   watts: 350, note: "FDM · CoreXY · alta velocidade" },
+  { id: "k1max",         brand: "Creality", name: "Creality K1 Max",               watts: 450, note: "FDM · CoreXY · 300×300×300 mm" },
+  { id: "cr10",          brand: "Creality", name: "Creality CR-10",                watts: 250, note: "FDM · 300×300×400 mm" },
+  { id: "cr10v3",        brand: "Creality", name: "Creality CR-10 V3",             watts: 300, note: "FDM · 300×300×400 mm" },
+  { id: "cr10smartpro",  brand: "Creality", name: "Creality CR-10 Smart Pro",      watts: 350, note: "FDM · 300×300×400 mm" },
+  { id: "cr6se",         brand: "Creality", name: "Creality CR-6 SE",              watts: 250, note: "FDM · 235×235×250 mm" },
+  { id: "cr10sprov2",    brand: "Creality", name: "Creality CR-10S Pro V2",        watts: 350, note: "FDM · 300×300×400 mm" },
+  { id: "cr200b",        brand: "Creality", name: "Creality CR-200B",              watts: 500, note: "FDM · 200×200×300 mm · dupla extrusão" },
+  { id: "cr300b",        brand: "Creality", name: "Creality CR-300B",              watts: 600, note: "FDM · 300×300×400 mm · dupla extrusão" },
+
+  /* Anycubic (linha Kobra) */
+  { id: "kobra",         brand: "Anycubic", name: "Anycubic Kobra",                watts: 150, note: "FDM · 220×220×250 mm" },
+  { id: "kobrago",       brand: "Anycubic", name: "Anycubic Kobra Go",             watts: 150, note: "FDM · 220×220×250 mm" },
+  { id: "kobraneo",      brand: "Anycubic", name: "Anycubic Kobra Neo",            watts: 150, note: "FDM · 220×220×250 mm" },
+  { id: "kobraplus",     brand: "Anycubic", name: "Anycubic Kobra Plus",           watts: 200, note: "FDM · 300×300×350 mm" },
+  { id: "kobramax",      brand: "Anycubic", name: "Anycubic Kobra Max",            watts: 250, note: "FDM · 400×400×450 mm" },
+  { id: "kobra2",        brand: "Anycubic", name: "Anycubic Kobra 2",              watts: 180, note: "FDM · alta velocidade · 220×220×250 mm" },
+  { id: "kobra2neo",     brand: "Anycubic", name: "Anycubic Kobra 2 Neo",          watts: 150, note: "FDM · 220×220×250 mm" },
+  { id: "kobra2pro",     brand: "Anycubic", name: "Anycubic Kobra 2 Pro",          watts: 180, note: "FDM · alta velocidade · 220×220×250 mm" },
+  { id: "kobra2plus",    brand: "Anycubic", name: "Anycubic Kobra 2 Plus",         watts: 200, note: "FDM · 320×320×400 mm" },
+  { id: "kobra2max",     brand: "Anycubic", name: "Anycubic Kobra 2 Max",          watts: 250, note: "FDM · 420×420×500 mm" },
+  { id: "kobra3",        brand: "Anycubic", name: "Anycubic Kobra 3",              watts: 200, note: "FDM · multicaixa · 250×250×260 mm" },
+  { id: "kobra3max",     brand: "Anycubic", name: "Anycubic Kobra 3 Max",          watts: 250, note: "FDM · multicaixa · 420×420×500 mm" },
+  { id: "kobraX",        brand: "Anycubic", name: "Anycubic Kobra X",              watts: 220, note: "FDM · 4 cores nativas · 260×260×260 mm" },
+  { id: "kobras1",       brand: "Anycubic", name: "Anycubic Kobra S1",             watts: 250, note: "FDM · CoreXY · 250×250×250 mm" },
+  { id: "kobras1max",    brand: "Anycubic", name: "Anycubic Kobra S1 Max",         watts: 300, note: "FDM · CoreXY · câmara aquecida · 350×350×350 mm" },
+
+  /* Bambu Lab */
+  { id: "bambuA1mini",   brand: "Bambu Lab", name: "Bambu Lab A1 mini",             watts: 80,  note: "FDM · 180×180×180 mm" },
+  { id: "bambuA1",       brand: "Bambu Lab", name: "Bambu Lab A1",                 watts: 95,  note: "FDM · 256×256×256 mm" },
+  { id: "bambuA2L",      brand: "Bambu Lab", name: "Bambu Lab A2L",                watts: 145, note: "FDM · 330×320×325 mm" },
+  { id: "bambuP1P",      brand: "Bambu Lab", name: "Bambu Lab P1P",                watts: 110, note: "FDM · CoreXY · 256×256×256 mm" },
+  { id: "bambuP1S",      brand: "Bambu Lab", name: "Bambu Lab P1S",                watts: 105, note: "FDM · CoreXY · 256×256×256 mm" },
+  { id: "bambuP2S",      brand: "Bambu Lab", name: "Bambu Lab P2S",                watts: 200, note: "FDM · CoreXY · 256×256×256 mm" },
+  { id: "bambuX1C",      brand: "Bambu Lab", name: "Bambu Lab X1 Carbon",          watts: 105, note: "FDM · CoreXY · 256×256×256 mm" },
+  { id: "bambuX1E",      brand: "Bambu Lab", name: "Bambu Lab X1E",                watts: 185, note: "FDM · CoreXY · câmara aquecida · 300×300×300 mm" },
+  { id: "bambuX2D",      brand: "Bambu Lab", name: "Bambu Lab X2D",                watts: 250, note: "FDM · CoreXY · dupla extrusão · 256×256×260 mm" },
+  { id: "bambuH2S",      brand: "Bambu Lab", name: "Bambu Lab H2S",                watts: 200, note: "FDM · CoreXY · 340×320×340 mm" },
+  { id: "bambuH2D",      brand: "Bambu Lab", name: "Bambu Lab H2D",                watts: 197, note: "FDM · CoreXY · dupla extrusão · 350×320×325 mm" },
+  { id: "bambuH2C",      brand: "Bambu Lab", name: "Bambu Lab H2C",                watts: 200, note: "FDM · CoreXY · 330×320×325 mm" },
+
+  /* Outros */
+  { id: "custom",        brand: "Outros",   name: "Outra impressora (personalizado)", watts: 250, note: "Informe o consumo médio manualmente" }
 ];
 
 const MATERIALS = [
@@ -77,15 +111,31 @@ function parseNumber(value) {
 const nonNeg = (id) => Math.max(0, parseNumber($(id).value));
 const clamp = (v, max) => Math.min(Math.max(v, 0), max);
 
+function printerModel(p) {
+  const prefix = `${p.brand} `;
+  return p.name.startsWith(prefix) ? p.name.slice(prefix.length) : p.name;
+}
+
+function printerHint(p) {
+  return `Consumo médio de ${printerModel(p)}: ${p.watts} W (preenchido automaticamente)`;
+}
+
 /* ---------------- Preenchimento dos selects ---------------- */
 
 function fillSelects() {
   const printer = $("printer");
-  PRINTERS.forEach((p) => {
-    const opt = document.createElement("option");
-    opt.value = p.id;
-    opt.textContent = p.name;
-    printer.appendChild(opt);
+  const brands = [...new Set(PRINTERS.map((p) => p.brand))];
+
+  brands.forEach((brand) => {
+    const group = document.createElement("optgroup");
+    group.label = brand;
+    PRINTERS.filter((p) => p.brand === brand).forEach((p) => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = p.name;
+      group.appendChild(opt);
+    });
+    printer.appendChild(group);
   });
 
   const material = $("material");
@@ -105,7 +155,7 @@ function applyPrinter(id) {
   const p = PRINTERS.find((x) => x.id === id) || PRINTERS[0];
   $("watts").value = String(p.watts);
   $("printerInfo").textContent = p.note;
-  $("wattsHint").textContent = `Consumo médio de ${p.name.replace("Creality ", "")}: ${p.watts} W (preenchido automaticamente)`;
+  $("wattsHint").textContent = printerHint(p);
   calculate();
 }
 
@@ -257,7 +307,7 @@ function load() {
   $("shippingFields").classList.toggle("open", $("shippingToggle").checked);
   const p = PRINTERS.find((x) => x.id === $("printer").value) || PRINTERS[0];
   $("printerInfo").textContent = p.note;
-  $("wattsHint").textContent = `Consumo médio de ${p.name.replace("Creality ", "")}: ${p.watts} W (preenchido automaticamente)`;
+  $("wattsHint").textContent = printerHint(p);
   calculate();
 }
 
@@ -351,7 +401,7 @@ function bindEvents() {
     $("shippingFields").classList.remove("open");
     const p = PRINTERS.find((x) => x.id === $("printer").value) || PRINTERS[0];
     $("printerInfo").textContent = p.note;
-    $("wattsHint").textContent = `Consumo médio de ${p.name.replace("Creality ", "")}: ${p.watts} W (preenchido automaticamente)`;
+    $("wattsHint").textContent = printerHint(p);
     $("savedNote").textContent = "Valores padrão restaurados";
     calculate();
   });
